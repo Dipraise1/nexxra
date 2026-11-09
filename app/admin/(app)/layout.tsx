@@ -20,6 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
           <nav style={{ display: 'flex', gap: '1.1rem', marginLeft: 'auto', alignItems: 'center', fontSize: '0.875rem', fontWeight: 500 }}>
             <Link href="/admin" style={{ color: 'var(--ink-2)' }}>Invoices</Link>
+            <Link href="/admin/applications" style={{ color: 'var(--ink-2)' }}>Applications</Link>
             <Link href="/admin/settings" style={{ color: 'var(--ink-2)' }}>Settings</Link>
             <form action={newInvoice}><button className="btn-primary" style={{ minHeight: '38px', padding: '0 1.1rem', fontSize: '0.8125rem' }}>+ New invoice</button></form>
             <form action={logout}><button title={email ?? ''} style={{ background: 'none', border: 'none', color: 'var(--ink-3)', cursor: 'pointer', fontSize: '0.8125rem', fontFamily: 'inherit' }}>Sign out</button></form>

@@ -51,6 +51,26 @@ create table if not exists invoices (
 create index if not exists invoices_created on invoices (created_at desc);
 create table if not exists counters (key text primary key, n integer not null);
 create table if not exists settings (key text primary key, value jsonb not null);
+create table if not exists free_site_applications (
+  id            uuid primary key default gen_random_uuid(),
+  status        text not null default 'new' check (status in ('new','shortlisted','selected','declined')),
+  name          text not null,
+  email         text not null,
+  phone         text not null default '',
+  business      text not null,
+  category      text not null default '',
+  location      text not null default '',
+  about         text not null default '',
+  presence      text not null default '',
+  links         text not null default '',
+  goal          text not null default '',
+  content_ready text not null default '',
+  hosting       text not null default '',
+  source        text not null default '',
+  notes         text not null default '',
+  created_at    timestamptz not null default now()
+);
+create index if not exists free_site_apps_created on free_site_applications (created_at desc);
 `;
 
 async function ensureSchema() {

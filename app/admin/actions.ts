@@ -104,3 +104,15 @@ export async function updateSettings(s: Settings) {
   revalidatePath('/admin', 'layout');
   return { ok: true };
 }
+
+// ── Free website applications ─────────────────────────────────────────────────
+export async function updateApplication(formData: FormData) {
+  await requireAdmin();
+  const { setApplicationStatus } = await import('@/lib/free-websites');
+  const id = String(formData.get('id') || '');
+  const status = String(formData.get('status') || '') as import('@/lib/free-websites').AppStatus;
+  const notes = formData.has('notes') ? String(formData.get('notes')).slice(0, 2000) : undefined;
+  if (id) await setApplicationStatus(id, status, notes);
+  revalidatePath('/admin/applications');
+  revalidatePath('/free-website');
+}
