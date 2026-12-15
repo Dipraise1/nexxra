@@ -18,6 +18,7 @@ function pool() {
     connectionString: process.env.DATABASE_URL,
     max: 3,
     idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 3_000, // fail fast so forms still work if the VPS is unreachable
     ssl: process.env.PG_CA_CERT
       ? { ca: Buffer.from(process.env.PG_CA_CERT, 'base64').toString(), checkServerIdentity: () => undefined }
       : { rejectUnauthorized: false },

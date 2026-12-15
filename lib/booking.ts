@@ -96,7 +96,10 @@ async function calendarBusy(): Promise<Busy[]> {
 /** Every slot in the booking window that can't be booked, as "YYYY-MM-DD HH:MM". */
 export async function unavailableSlots(): Promise<string[]> {
   const dates = bookableDates();
-  const [booked, busy] = await Promise.all([bookedSlots(dates), calendarBusy()]);
+  const [booked, busy] = await Promise.all([
+    bookedSlots(dates).catch(err => { console.error('booked slots unavailable', err); return [] as string[]; }),
+    calendarBusy(),
+  ]);
   const taken = new Set(booked);
   for (const date of dates) {
     for (const time of SLOTS) {
