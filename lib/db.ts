@@ -71,6 +71,21 @@ create table if not exists free_site_applications (
   created_at    timestamptz not null default now()
 );
 create index if not exists free_site_apps_created on free_site_applications (created_at desc);
+create table if not exists call_bookings (
+  id            uuid primary key default gen_random_uuid(),
+  slot_date     date not null,
+  slot_time     text not null,
+  status        text not null default 'booked' check (status in ('booked','cancelled')),
+  name          text not null,
+  email         text not null,
+  phone         text not null default '',
+  company       text not null default '',
+  service       text not null default '',
+  call_type     text not null default '',
+  notes         text not null default '',
+  created_at    timestamptz not null default now()
+);
+create unique index if not exists call_bookings_slot on call_bookings (slot_date, slot_time) where status = 'booked';
 `;
 
 async function ensureSchema() {

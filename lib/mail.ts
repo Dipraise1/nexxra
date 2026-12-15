@@ -64,3 +64,17 @@ export async function sendMail(opts: { to: string; subject: string; html: string
     attachments: opts.attachments,
   });
 }
+
+/** Send a calendar invite (iCalendar METHOD:REQUEST) from the company mailbox, so calendars add it automatically. */
+export async function sendInvite(opts: { to: string; subject: string; text: string; ics: string; replyTo?: string }) {
+  await getTransporter().sendMail({
+    from: `"Nexxra Digital" <${SMTP_USER}>`,
+    to: opts.to,
+    replyTo: opts.replyTo ?? SMTP_USER,
+    subject: opts.subject,
+    text: opts.text,
+    icalEvent: { method: 'REQUEST', filename: 'invite.ics', content: opts.ics },
+  });
+}
+
+export const COMPANY_MAILBOX = SMTP_USER;
